@@ -8,25 +8,39 @@ public class ControlePublicacoes {
     }
 
     public void adicionarPublicacao(Publicacao p) {
-//
-//        for (Publicacao pub : listaPublicacao) {
-//            if (pub.getAutor().equals(autor) && pub.getTitulo().equals(titulo) && pub.getAnoPublicacao() == anoPub) {
-//                System.err.println("Impossível adicionar duas publicações iguais!");
-//                return false;
-//            } else {
-//                String tipo = tipoPub.toLowerCase();
-//                if (!tipo.equals("livro") && !tipo.equals("revista")) {
-//                    System.out.println("A publicação tem que ser do tipo: livro ou revista!");
-//                    return false;
-//                }else{
-//                    Publicacao publicacao = new Publicacao(titulo, autor, anoPub);
-//                    listaPublicacao.add(publicacao);
-//                }
-//            }
-//        }
-//        return false;
         listaPublicacao.add(p);
         System.out.println("Publicação: " + p.getTitulo() + " adicionada com sucesso!");
+    }
+
+
+    public void removerPublicacao(String titulo, String autor){
+        if(listaPublicacao.isEmpty()){
+            System.out.println("A lista está vazia!");
+            return;
+        }
+        for (Publicacao publicacao : listaPublicacao) {
+            if (publicacao.getTitulo().equalsIgnoreCase(titulo) && publicacao.getAutor().equalsIgnoreCase(autor)) {
+                System.out.println("Publicação " + publicacao.getTitulo() + " removida!");
+                listaPublicacao.remove(publicacao);
+                return;
+            }
+        }
+        System.out.println("Publicação não encontrada!");
+    }
+
+    public void buscarPublicacao(String titulo, String autor){
+        if(listaPublicacao.isEmpty()){
+            System.out.println("A lista está vazia!");
+            return;
+        }
+        for(Publicacao publicacao : listaPublicacao){
+            if (publicacao.getTitulo().equalsIgnoreCase(titulo) && publicacao.getAutor().equalsIgnoreCase(autor)) {
+                System.out.println("Publicação encontrada!");
+                System.out.println(publicacao);
+                return;
+            }
+        }
+        System.out.println("Publicação não encontrada!");
     }
 
     public void listarPublicacao(){

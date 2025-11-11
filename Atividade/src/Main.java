@@ -10,8 +10,8 @@ public class Main {
         do {
             System.out.println("\n===== MENU DA BIBLIOTECA =====");
             System.out.println("1. Adicionar Publicação");
-            System.out.println("2. Remover Publicação (por ID)");
-            System.out.println("3. Buscar Publicação (por ID)");
+            System.out.println("2. Remover Publicação");
+            System.out.println("3. Buscar Publicação");
             System.out.println("4. Listar Publicações");
             System.out.println("0. Sair");
             System.out.print("Escolha uma opção: ");
@@ -31,22 +31,10 @@ public class Main {
                     adicionarPublicacao();
                     break;
                 case 2:
-                    System.out.print("Digite o ID da publicação para remover: ");
-                    if (scanner.hasNextInt()) {
-                       // biblioteca.removerPublicacao(scanner.nextInt());
-                    } else {
-                        System.out.println("ID inválido.");
-                    }
-                    scanner.nextLine();
+                    removerPublicacao();
                     break;
                 case 3:
-                    System.out.print("Digite o ID da publicação para buscar: ");
-                    if (scanner.hasNextInt()) {
-                     //   biblioteca.buscarPublicacao(scanner.nextInt());
-                    } else {
-                        System.out.println("ID inválido.");
-                    }
-                    scanner.nextLine();
+                    buscarPublicacao();
                     break;
                 case 4:
                     controlePublicacoes.listarPublicacao();
@@ -111,5 +99,25 @@ public class Main {
             controlePublicacoes.adicionarPublicacao(revista);
         }
 
+    }
+
+    public static void removerPublicacao(){
+        System.out.println("---Remover Publicação---");
+        System.out.print("Título: ");
+        String titulo = scanner.nextLine();
+        System.out.print("Autor: ");
+        String autor = scanner.nextLine();
+
+        controlePublicacoes.removerPublicacao(titulo, autor);
+    }
+
+    public static void buscarPublicacao(){
+        System.out.println("---Buscar Publicação---");
+        System.out.print("Título: ");
+        String titulo = scanner.nextLine();
+        System.out.print("Autor: ");
+        String autor = scanner.nextLine();
+
+        controlePublicacoes.buscarPublicacao(titulo, autor);
     }
 }
